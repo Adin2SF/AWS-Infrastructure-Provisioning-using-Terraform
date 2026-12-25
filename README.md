@@ -2,11 +2,7 @@
 
 ## 1. Project Overview
 
-This project demonstrates Infrastructure as Code (IaC) using Terraform to provision AWS infrastructure through HCL configuration.
-
-Terraform is used to automate the creation of networking and compute resources instead of creating them manually through the AWS Management Console.
-
-An S3 bucket is configured as a remote backend for storing Terraform state, with versioning and native state locking enabled.
+This project demonstrates Infrastructure as Code (IaC) using Terraform to provision AWS infrastructure through HCL configuration. Terraform is used to automate the creation of networking and compute resources instead of creating them manually through the AWS Management Console. An S3 bucket is configured as a remote backend for storing Terraform state, with versioning and native state locking enabled.
 
 The following diagram provides a conceptual overview of how Terraform
 provisions and manages AWS infrastructure using Infrastructure as Code (IaC).
