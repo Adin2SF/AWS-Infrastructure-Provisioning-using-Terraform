@@ -26,7 +26,7 @@ provisions and manages AWS infrastructure using Infrastructure as Code (IaC).
 
 1. Open the AWS Management Console.
 2. Log in using AWS account credentials.
-3. Select the Mumbai region (`ap-south-1`).
+3. Select any region say Mumbai region (`ap-south-1`).
 
 ### Step 2: Create EC2 Workstation
 
@@ -53,11 +53,12 @@ This EC2 instance will be used as the Terraform workstation.
 Execute the following commands:
 
 ```bash
-sudo dnf install -y yum-utils shadow-utils
+$ sudo yum install -y yum-utils shadow-utils
 
-sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+$ sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
 
-sudo dnf install -y terraform
+$ sudo yum -y install terraform
+
 ```
 
 Verify the installation:
