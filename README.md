@@ -8,6 +8,11 @@ Terraform is used to automate the creation of networking and compute resources i
 
 An S3 bucket is configured as a remote backend for storing Terraform state, with versioning and native state locking enabled.
 
+The following diagram provides a conceptual overview of how Terraform
+provisions and manages AWS infrastructure using Infrastructure as Code (IaC).
+
+![Terraform AWS Architecture](AWS Terraform Infrastructure Workflow.png)
+
 ## 2. Technologies Used
 
 - AWS
