@@ -31,7 +31,7 @@ provisions and manages AWS infrastructure using Infrastructure as Code (IaC).
 ### Step 2: Create EC2 Workstation
 
 1. Navigate to EC2 → Instances.
-2. Launch an Amazon Linux 2023 instance.
+2. Select the required OS (say Ubuntu) and other specifications as per requirements.
 3. Select an appropriate instance type, such as `t3.micro`.
 4. Configure an EC2 Key Pair.
 5. Allow SSH access from your IP address.
@@ -44,20 +44,19 @@ This EC2 instance will be used as the Terraform workstation.
 1. Open MobaXterm.
 2. Create a new SSH session.
 3. Enter the EC2 public IP address.
-4. Set the username as `ec2-user`.
+4. Give the username.
 5. Select the corresponding `.pem` private key.
 6. Connect to the Linux instance.
 
 ### Step 4: Install Terraform
 
-Execute the following commands:
+Go to Offcial Terraform website (https://developer.hashicorp.com/terraform/install) & copy the command for Ubuntu OS
+Execute the following commands after launching the instance
 
 ```bash
-$ sudo yum install -y yum-utils shadow-utils
-
-$ sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
-
-$ sudo yum -y install terraform
+wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update && sudo apt install terraform
 
 ```
 
